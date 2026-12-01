@@ -26,6 +26,12 @@ public record ProjectProposalResponse(
 
         LocalDateTime publishedAt,
 
-        List<String> desiredSkills
+        List<String> desiredSkills,
+
+        Boolean isPrivate,
+
+        Boolean seekingAdvisor,
+
+        List<ProjectProposalInviteDTO> invites
 ) {
 }

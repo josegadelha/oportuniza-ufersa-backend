@@ -19,7 +19,7 @@ public class SubmissionMapper {
         if (submission == null) return null;
         return new SubmissionResponse(submission.getId(), submission.getDeliverable().getId(),
                 submission.getStudent().getId(), submission.getFilePath(),
-                submission.getSubmittedAt(), submission.getStatus());
+                submission.getSubmittedAt(), submission.getStatus(), submission.getFeedback());
     }
 
     public List<SubmissionResponse> toResponseList(List<Submission> submissions) {

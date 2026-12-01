@@ -51,6 +51,9 @@ public class Submission {
     @Column(nullable = false, length = 20)
     private SubmissionStatus status = SubmissionStatus.WAITING;
 
+    @Column(name = "feedback", columnDefinition = "TEXT")
+    private String feedback;
+
     @OneToMany(mappedBy = "submission", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("versionNumber ASC")
     private List<SubmissionVersion> versions = new ArrayList<>();
@@ -84,6 +87,10 @@ public class Submission {
         transitionTo(SubmissionStatus.REJECTED);
     }
 
+    public void setFeedback(String feedback) {
+        this.feedback = feedback;
+    }
+
     private void transitionTo(SubmissionStatus next) {
         if (!status.canTransitionTo(next)) {
             throw new SubmissionRuleViolationException("Transição inválida da submissão.");
@@ -97,6 +104,7 @@ public class Submission {
     public String getFilePath() { return filePath; }
     public LocalDateTime getSubmittedAt() { return submittedAt; }
     public SubmissionStatus getStatus() { return status; }
+    public String getFeedback() { return feedback; }
     public List<SubmissionVersion> getVersions() { return List.copyOf(versions); }
 
     @Override

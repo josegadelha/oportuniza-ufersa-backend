@@ -33,6 +33,7 @@ services:
             DB_USERNAME: postgres
             DB_PASSWORD: postgres
             TOKEN_SECRET: oportuniza-secret-2026
+            SEED_USERS: "true"
 
         ports:
             - "8080:8080"

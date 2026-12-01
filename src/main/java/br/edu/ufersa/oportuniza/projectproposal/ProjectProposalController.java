@@ -95,4 +95,17 @@ public class ProjectProposalController {
         service.remove(projectProposalId);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/project-proposals/{projectProposalId}/invites/me")
+    @PreAuthorize("hasAnyRole('STUDENT', 'PROFESSOR')")
+    public ResponseEntity<ProjectProposalResponse> respondToInvite(
+            @PathVariable Long projectProposalId,
+            @RequestBody InviteResponseRequest request,
+            @AuthenticationPrincipal AuthenticatedUser principal
+    ) {
+        return ResponseEntity.ok(service.respondToInvite(projectProposalId, request.status(), principal.getUser().getId()));
+    }
+
+    record InviteResponseRequest(String status) {
+    }
 }

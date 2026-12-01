@@ -65,6 +65,12 @@ public abstract class User {
     @Column(name = "lattes_url")
     private String lattesUrl;
 
+    @Column(name = "github_url")
+    private String githubUrl;
+
+    @Column(name = "linkedin_url")
+    private String linkedinUrl;
+
     @Column
     private String description;
 
@@ -81,6 +87,8 @@ public abstract class User {
             Email email,
             Password password,
             String lattesUrl,
+            String githubUrl,
+            String linkedinUrl,
             String description
     ) {
         if (username == null || username.isBlank()) {
@@ -138,9 +146,13 @@ public abstract class User {
 
     public void updateProfile(
             String lattesUrl,
+            String githubUrl,
+            String linkedinUrl,
             String description
     ) {
         this.lattesUrl = lattesUrl;
+        this.githubUrl = githubUrl;
+        this.linkedinUrl = linkedinUrl;
         this.description = description;
     }
 
@@ -172,6 +184,14 @@ public abstract class User {
 
     public String getLattesUrl() {
         return lattesUrl;
+    }
+
+    public String getGithubUrl() {
+        return githubUrl;
+    }
+
+    public String getLinkedinUrl() {
+        return linkedinUrl;
     }
 
     public String getDescription() {

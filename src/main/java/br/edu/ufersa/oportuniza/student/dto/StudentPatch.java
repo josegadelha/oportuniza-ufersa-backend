@@ -18,6 +18,10 @@ public record StudentPatch(
 
         String lattesUrl,
 
+        String githubUrl,
+
+        String linkedinUrl,
+
         String description,
 
         Course course,

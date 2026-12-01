@@ -31,6 +31,8 @@ public interface ProfessorMapper {
                 dto.department()
         )
                 .withLattesUrl(dto.lattesUrl())
+                .withGithubUrl(dto.githubUrl())
+                .withLinkedinUrl(dto.linkedinUrl())
                 .withDescription(dto.description())
                 .build();
     }
@@ -47,6 +49,8 @@ public interface ProfessorMapper {
                 entity.getName(),
                 entity.getEmail().value(),
                 entity.getLattesUrl(),
+                entity.getGithubUrl(),
+                entity.getLinkedinUrl(),
                 entity.getDescription(),
                 entity.getDepartment()
         );
@@ -73,6 +77,8 @@ public interface ProfessorMapper {
         entity.changePassword(new Password(encodedPassword));
         entity.updateProfile(
                 dto.lattesUrl(),
+                dto.githubUrl(),
+                dto.linkedinUrl(),
                 dto.description()
         );
         entity.changeDepartment(dto.department());
@@ -92,11 +98,19 @@ public interface ProfessorMapper {
         }
 
         if (dto.lattesUrl() != null
+                || dto.githubUrl() != null
+                || dto.linkedinUrl() != null
                 || dto.description() != null) {
             entity.updateProfile(
                     dto.lattesUrl() != null
                             ? dto.lattesUrl()
                             : entity.getLattesUrl(),
+                    dto.githubUrl() != null
+                            ? dto.githubUrl()
+                            : entity.getGithubUrl(),
+                    dto.linkedinUrl() != null
+                            ? dto.linkedinUrl()
+                            : entity.getLinkedinUrl(),
                     dto.description() != null
                             ? dto.description()
                             : entity.getDescription()

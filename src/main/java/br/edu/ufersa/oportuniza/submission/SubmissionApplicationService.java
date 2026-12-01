@@ -77,6 +77,24 @@ public class SubmissionApplicationService {
         return new SaveResult(mapper.toResponse(repository.save(submission)), created);
     }
 
+    @Transactional
+    public SubmissionResponse review(Long submissionId, SubmissionStatus status, String feedback, User user) {
+        Submission submission = findReadable(submissionId, user);
+        projects.requireAdvisor(submission.getDeliverable().getProject(), user);
+        
+        if (status == SubmissionStatus.APPROVED) {
+            submission.approve();
+        } else if (status == SubmissionStatus.REJECTED) {
+            submission.reject();
+        }
+        
+        if (feedback != null) {
+            submission.setFeedback(feedback.trim());
+        }
+        
+        return mapper.toResponse(repository.save(submission));
+    }
+
     public record SaveResult(SubmissionResponse response, boolean created) { }
 
     private Submission findReadable(Long id, User user) {

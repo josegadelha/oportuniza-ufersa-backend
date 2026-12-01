@@ -2,6 +2,8 @@ package br.edu.ufersa.oportuniza.professor;
 
 import br.edu.ufersa.oportuniza.auth.AuthenticatedUser;
 import br.edu.ufersa.oportuniza.professor.dto.ProfessorPatch;
+import br.edu.ufersa.oportuniza.professor.dto.ProfessorProfileExtrasPatch;
+import br.edu.ufersa.oportuniza.professor.dto.ProfessorProfileExtrasResponse;
 import br.edu.ufersa.oportuniza.professor.dto.ProfessorResponse;
 import br.edu.ufersa.oportuniza.professor.dto.ProfessorUpdate;
 
@@ -25,9 +27,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProfessorController {
 
     private final ProfessorApplicationService service;
+    private final ProfessorProfileExtrasService extrasService;
 
-    public ProfessorController(ProfessorApplicationService service) {
+    public ProfessorController(
+            ProfessorApplicationService service,
+            ProfessorProfileExtrasService extrasService
+    ) {
         this.service = service;
+        this.extrasService = extrasService;
     }
 
     @GetMapping
@@ -66,5 +73,24 @@ public class ProfessorController {
         service.remove(authenticatedUser.getUser().getId());
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/profile-extras")
+    public ResponseEntity<ProfessorProfileExtrasResponse> getProfileExtras(
+            @AuthenticationPrincipal AuthenticatedUser authenticatedUser
+    ) {
+        return ResponseEntity.ok(
+                extrasService.getExtras(authenticatedUser.getUser().getId())
+        );
+    }
+
+    @PatchMapping("/profile-extras")
+    public ResponseEntity<ProfessorProfileExtrasResponse> updateProfileExtras(
+            @AuthenticationPrincipal AuthenticatedUser authenticatedUser,
+            @RequestBody @Valid ProfessorProfileExtrasPatch dto
+    ) {
+        return ResponseEntity.ok(
+                extrasService.updateExtras(authenticatedUser.getUser().getId(), dto)
+        );
     }
 }

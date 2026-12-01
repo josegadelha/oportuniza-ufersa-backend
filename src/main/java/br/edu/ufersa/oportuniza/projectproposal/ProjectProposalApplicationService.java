@@ -73,6 +73,8 @@ class ProjectProposalApplicationService {
         ProposalStatus status = current.getStatus();
         LocalDateTime publishedAt = current.getPublishedAt();
         List<String> desiredSkills = current.getDesiredSkills();
+        boolean isPrivate = current.isPrivate();
+        boolean seekingAdvisor = current.isSeekingAdvisor();
 
         if (dto.studentId() != null) {
             student = findStudent(dto.studentId());
@@ -92,12 +94,22 @@ class ProjectProposalApplicationService {
         if (dto.desiredSkills() != null) {
             desiredSkills = dto.desiredSkills();
         }
+        if (dto.isPrivate() != null) {
+            isPrivate = dto.isPrivate();
+        }
+        if (dto.seekingAdvisor() != null) {
+            seekingAdvisor = dto.seekingAdvisor();
+        }
 
+        boolean finalIsPrivate = isPrivate;
+        boolean finalSeekingAdvisor = seekingAdvisor;
         ProjectProposal updated = new ProjectProposal.Builder(student, title, description)
                 .withId(current.getId())
                 .withStatus(status)
                 .withPublishedAt(publishedAt)
                 .withDesiredSkills(desiredSkills)
+                .withIsPrivate(finalIsPrivate)
+                .withSeekingAdvisor(finalSeekingAdvisor)
                 .build();
 
         return mapper.toResponse(repository.save(updated));
@@ -106,6 +118,41 @@ class ProjectProposalApplicationService {
     @Transactional
     public void remove(Long projectProposalId) {
         repository.delete(findProjectProposal(projectProposalId));
+    }
+
+    @Transactional
+    public ProjectProposalResponse respondToInvite(Long proposalId, String decision, Long userId) {
+        ProjectProposal proposal = findProjectProposal(proposalId);
+        List<ProjectProposalInvite> invites = new java.util.ArrayList<>(proposal.getInvites());
+
+        boolean found = false;
+        for (ProjectProposalInvite invite : invites) {
+            if (invite.getUserId().equals(userId)) {
+                found = true;
+                if ("accepted".equalsIgnoreCase(decision)) {
+                    invite.setStatus("accepted");
+                } else if ("declined".equalsIgnoreCase(decision)) {
+                    invites.remove(invite);
+                }
+                break;
+            }
+        }
+
+        if (!found) {
+            throw new ResourceNotFoundException("Convite não encontrado para o usuário.");
+        }
+
+        ProjectProposal updated = new ProjectProposal.Builder(proposal.getStudent(), proposal.getTitle(), proposal.getDescription())
+                .withId(proposal.getId())
+                .withStatus(proposal.getStatus())
+                .withPublishedAt(proposal.getPublishedAt())
+                .withDesiredSkills(proposal.getDesiredSkills())
+                .withIsPrivate(proposal.isPrivate())
+                .withSeekingAdvisor(proposal.isSeekingAdvisor())
+                .withInvites(invites)
+                .build();
+
+        return mapper.toResponse(repository.save(updated));
     }
 
     private ProjectProposal findProjectProposal(Long projectProposalId) {

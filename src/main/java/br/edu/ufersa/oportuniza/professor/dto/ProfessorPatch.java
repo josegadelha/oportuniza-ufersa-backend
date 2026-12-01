@@ -15,6 +15,10 @@ public record ProfessorPatch(
 
         String lattesUrl,
 
+        String githubUrl,
+
+        String linkedinUrl,
+
         String description,
 
         Department department

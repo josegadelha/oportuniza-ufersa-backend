@@ -59,6 +59,19 @@ class ProjectProposal {
     @Column(name = "desired_skill", nullable = false)
     private List<String> desiredSkills = new ArrayList<>();
 
+    @Column(name = "is_private", nullable = false)
+    private boolean isPrivate = false;
+
+    @Column(name = "seeking_advisor", nullable = false)
+    private boolean seekingAdvisor = false;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "project_proposal_invites",
+            joinColumns = @JoinColumn(name = "project_proposal_id")
+    )
+    private List<ProjectProposalInvite> invites = new ArrayList<>();
+
     protected ProjectProposal() {
     }
 
@@ -76,6 +89,9 @@ class ProjectProposal {
         this.student = builder.student;
         this.status = builder.status;
         this.desiredSkills = new ArrayList<>(builder.desiredSkills);
+        this.isPrivate = builder.isPrivate;
+        this.seekingAdvisor = builder.seekingAdvisor;
+        this.invites = new ArrayList<>(builder.invites);
     }
 
     public void updateStatus(ProposalStatus status) {
@@ -113,6 +129,18 @@ class ProjectProposal {
         return List.copyOf(desiredSkills);
     }
 
+    public boolean isPrivate() {
+        return isPrivate;
+    }
+
+    public boolean isSeekingAdvisor() {
+        return seekingAdvisor;
+    }
+
+    public List<ProjectProposalInvite> getInvites() {
+        return List.copyOf(invites);
+    }
+
     private static String requireText(
             String value,
             String message
@@ -135,6 +163,9 @@ class ProjectProposal {
         private ProposalStatus status = ProposalStatus.OPEN;
         private LocalDateTime publishedAt;
         private List<String> desiredSkills = new ArrayList<>();
+        private boolean isPrivate = false;
+        private boolean seekingAdvisor = false;
+        private List<ProjectProposalInvite> invites = new ArrayList<>();
 
         Builder(
                 Student student,
@@ -174,6 +205,25 @@ class ProjectProposal {
                     desiredSkills == null
                             ? new ArrayList<>()
                             : new ArrayList<>(desiredSkills);
+
+            return this;
+        }
+
+        Builder withIsPrivate(boolean isPrivate) {
+            this.isPrivate = isPrivate;
+            return this;
+        }
+
+        Builder withSeekingAdvisor(boolean seekingAdvisor) {
+            this.seekingAdvisor = seekingAdvisor;
+            return this;
+        }
+
+        Builder withInvites(List<ProjectProposalInvite> invites) {
+            this.invites =
+                    invites == null
+                            ? new ArrayList<>()
+                            : new ArrayList<>(invites);
 
             return this;
         }

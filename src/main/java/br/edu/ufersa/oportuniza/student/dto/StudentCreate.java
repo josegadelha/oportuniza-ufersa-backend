@@ -27,6 +27,10 @@ public record StudentCreate(
 
         String lattesUrl,
 
+        String githubUrl,
+
+        String linkedinUrl,
+
         String description,
 
         @NotNull(message = "O curso é obrigatório!")

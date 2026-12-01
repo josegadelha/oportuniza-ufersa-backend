@@ -21,6 +21,8 @@ public record SubmissionResponse(
         LocalDateTime submittedAt,
 
         @NotNull(message = "O status não pode ser nulo na resposta!")
-        SubmissionStatus status
+        SubmissionStatus status,
+
+        String feedback
 ) {
 }

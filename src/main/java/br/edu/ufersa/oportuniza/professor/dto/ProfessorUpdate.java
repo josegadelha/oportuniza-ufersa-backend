@@ -16,6 +16,10 @@ public record ProfessorUpdate(
 
         String lattesUrl,
 
+        String githubUrl,
+
+        String linkedinUrl,
+
         String description,
 
         @NotNull(message = "O departamento é obrigatório!")

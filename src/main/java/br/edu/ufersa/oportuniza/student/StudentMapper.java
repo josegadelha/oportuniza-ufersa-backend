@@ -33,6 +33,8 @@ public interface StudentMapper {
                 dto.ira()
         )
                 .withLattesUrl(dto.lattesUrl())
+                .withGithubUrl(dto.githubUrl())
+                .withLinkedinUrl(dto.linkedinUrl())
                 .withDescription(dto.description())
                 .withReceiveNotifications(dto.receiveNotifications())
                 .build();
@@ -50,6 +52,8 @@ public interface StudentMapper {
                 entity.getName(),
                 entity.getEmail().value(),
                 entity.getLattesUrl(),
+                entity.getGithubUrl(),
+                entity.getLinkedinUrl(),
                 entity.getDescription(),
                 entity.getCourse(),
                 entity.getCurrentPeriod(),
@@ -79,6 +83,8 @@ public interface StudentMapper {
         entity.changePassword(new Password(encodedPassword));
         entity.updateProfile(
                 dto.lattesUrl(),
+                dto.githubUrl(),
+                dto.linkedinUrl(),
                 dto.description()
         );
         entity.updateAcademicData(
@@ -108,11 +114,19 @@ public interface StudentMapper {
         }
 
         if (dto.lattesUrl() != null
+                || dto.githubUrl() != null
+                || dto.linkedinUrl() != null
                 || dto.description() != null) {
             entity.updateProfile(
                     dto.lattesUrl() != null
                             ? dto.lattesUrl()
                             : entity.getLattesUrl(),
+                    dto.githubUrl() != null
+                            ? dto.githubUrl()
+                            : entity.getGithubUrl(),
+                    dto.linkedinUrl() != null
+                            ? dto.linkedinUrl()
+                            : entity.getLinkedinUrl(),
                     dto.description() != null
                             ? dto.description()
                             : entity.getDescription()

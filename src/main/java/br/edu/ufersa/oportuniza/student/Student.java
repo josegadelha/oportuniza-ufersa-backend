@@ -46,6 +46,8 @@ public class Student extends User {
                 builder.email,
                 builder.password,
                 builder.lattesUrl,
+                builder.githubUrl,
+                builder.linkedinUrl,
                 builder.description
         );
 
@@ -137,6 +139,8 @@ public class Student extends User {
         private final Double ira;
 
         private String lattesUrl;
+        private String githubUrl;
+        private String linkedinUrl;
         private String description;
         private boolean receiveNotifications = false;
 
@@ -201,6 +205,16 @@ public class Student extends User {
 
         public Builder withLattesUrl(String lattesUrl) {
             this.lattesUrl = lattesUrl;
+            return this;
+        }
+
+        public Builder withGithubUrl(String githubUrl) {
+            this.githubUrl = githubUrl;
+            return this;
+        }
+
+        public Builder withLinkedinUrl(String linkedinUrl) {
+            this.linkedinUrl = linkedinUrl;
             return this;
         }
 

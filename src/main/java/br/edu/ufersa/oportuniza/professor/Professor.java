@@ -37,6 +37,8 @@ public class Professor extends User {
                 builder.email,
                 builder.password,
                 builder.lattesUrl,
+                builder.githubUrl,
+                builder.linkedinUrl,
                 builder.description
         );
 
@@ -72,6 +74,8 @@ public class Professor extends User {
         private final Department department;
 
         private String lattesUrl;
+        private String githubUrl;
+        private String linkedinUrl;
         private String description;
 
 
@@ -130,6 +134,16 @@ public class Professor extends User {
 
         public Builder withLattesUrl(String lattesUrl) {
             this.lattesUrl = lattesUrl;
+            return this;
+        }
+
+        public Builder withGithubUrl(String githubUrl) {
+            this.githubUrl = githubUrl;
+            return this;
+        }
+
+        public Builder withLinkedinUrl(String linkedinUrl) {
+            this.linkedinUrl = linkedinUrl;
             return this;
         }
 
